@@ -6,30 +6,30 @@
 <meta name="color-scheme" content="light dark">
 <title>AnimA — Magic Find roll simulator</title>
 <style>
-:root{color-scheme:light dark;--bg:#f8f8f8;--surface:#fff;--ink:#171717;--muted:#686868;--line:#e0e0e0;--track:#e8e8e8;--green:#168650;--legendary:#e78b35}
-@media(prefers-color-scheme:dark){:root{--bg:#171717;--surface:#212121;--ink:#f5f5f5;--muted:#a3a3a3;--line:#414141;--track:#393939;--green:#4ade80}}
+:root{color-scheme:light dark;--bg:#f8f8f8;--surface:#fff;--ink:#171717;--muted:#686868;--line:#e0e0e0;--track:#e8e8e8;--green:#168650;--legendary-text:#9c4900}
+@media(prefers-color-scheme:dark){:root{--bg:#171717;--surface:#212121;--ink:#f5f5f5;--muted:#a3a3a3;--line:#414141;--track:#393939;--green:#4ade80;--legendary-text:#e78b35}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh;display:grid;place-items:center;padding:20px}
 main{width:min(100%,540px);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 24px #00000008}
 h1{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:0 0 24px;font-weight:650}.mf{display:flex;align-items:center;justify-content:space-between;font-weight:650;gap:12px}.mf output{font-size:32px;color:var(--green);font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .slider-zone{margin:14px 0 22px}input[type=range]{display:block;width:100%;margin:0;accent-color:var(--green);cursor:pointer;height:32px;touch-action:pan-y}.ticks{position:relative;height:20px;color:var(--muted);font-size:12px;margin:0 8px}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
-.bar{height:24px;display:flex;border-radius:6px;overflow:hidden;background:var(--track);margin-bottom:18px}.bar div{height:100%;flex:none}.rarity{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:7px 0}.swatch{width:12px;height:12px;border-radius:3px}.percent{font-weight:650;font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stats label{display:block;font-size:13px;color:var(--muted);line-height:1.4;min-height:36px}.stats output{display:block;font-size:28px;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.2}.legend{color:var(--legendary)}button{display:block;width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:600;padding:12px;margin-top:22px;cursor:pointer}button:hover{background:var(--track)}button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:3px}footer{font-size:12px;line-height:1.4;color:var(--muted);text-align:center;margin-top:18px}
+.bar{height:24px;display:flex;border-radius:6px;overflow:hidden;background:var(--track);margin-bottom:18px}.bar div{height:100%;flex:none}.rarity{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:7px 0}.swatch{width:12px;height:12px;border-radius:3px}.percent{font-weight:650;font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stats span{display:block;font-size:13px;color:var(--muted);line-height:1.4;min-height:36px}.stats output{display:block;font-size:28px;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.2}.legend{color:var(--legendary-text)}button{display:block;width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:600;padding:12px;margin-top:22px;cursor:pointer}button:hover{background:var(--track)}button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:3px}footer{font-size:12px;line-height:1.4;color:var(--muted);text-align:center;margin-top:18px}
 @media(max-width:370px){body{padding:10px}main{padding:18px}.stats output{font-size:25px}}
 </style>
 </head>
 <body>
 <main>
 <h1>AnimA — Magic Find roll simulator</h1>
-<div class="mf"><label for="mf">Magic Find</label><output id="mf-value" for="mf">42,000</output></div>
+<div class="mf"><label for="mf">Magic Find</label><output id="mf-value" for="mf" aria-live="off">42,000</output></div>
 <div class="slider-zone"><input id="mf" type="range" min="9000" max="43000" step="100" value="42000" aria-label="Magic Find"><div class="ticks" aria-hidden="true"><span style="left:0%">9k</span><span style="left:32.3529%">20k</span><span style="left:61.7647%">30k</span><span style="left:100%">43k</span></div></div>
 <div class="bar" aria-hidden="true"><div style="background:#4389dc"></div><div style="background:#e1bc42"></div><div style="background:#9654d5"></div><div style="background:#e78b35"></div></div>
-<div class="rarity"><span class="swatch" style="background:#4389dc"></span><span>Magic</span><output class="percent">0.000%</output></div>
-<div class="rarity"><span class="swatch" style="background:#e1bc42"></span><span>Rare</span><output class="percent">0.000%</output></div>
-<div class="rarity"><span class="swatch" style="background:#9654d5"></span><span>Epic</span><output class="percent">98.000%</output></div>
-<div class="rarity"><span class="swatch" style="background:#e78b35"></span><span>Legendary</span><output class="percent">2.000%</output></div>
+<div class="rarity"><span class="swatch" style="background:#4389dc"></span><span>Magic</span><output class="percent" aria-live="off">0.000%</output></div>
+<div class="rarity"><span class="swatch" style="background:#e1bc42"></span><span>Rare</span><output class="percent" aria-live="off">0.000%</output></div>
+<div class="rarity"><span class="swatch" style="background:#9654d5"></span><span>Epic</span><output class="percent" aria-live="off">98.000%</output></div>
+<div class="rarity"><span class="swatch" style="background:#e78b35"></span><span>Legendary</span><output class="percent" aria-live="off">2.000%</output></div>
 <hr>
-<div class="stats"><div><label for="legendaries">Legendaries per 100k rolls</label><output id="legendaries" class="legend">2,000</output></div><div><label for="average">Average rolls per legendary</label><output id="average">50.0</output></div></div>
+<div class="stats"><div><span id="legendaries-label">Expected legendaries per 100k rolls</span><output id="legendaries" for="mf" aria-labelledby="legendaries-label" aria-live="off" class="legend">2,000</output></div><div><span id="average-label">Average rolls per legendary</span><output id="average" for="mf" aria-labelledby="average-label" aria-live="off">50.0</output></div></div>
 <button id="reset" type="button">Reset to 42,000 MF</button>
-<footer>AnimA 3.1.9 · Predictive equipment model · Live validation pending</footer>
+<footer>Predictive equipment roll model based on the Android 3.1.9 extract. In-game validation pending.</footer>
 </main>
 <script>
 "use strict";
